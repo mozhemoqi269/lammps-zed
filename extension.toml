@@ -1,0 +1,12 @@
+id = "lammps"
+name = "LAMMPS"
+version = "0.1.0"
+schema_version = 1
+authors = ["mozhemoqi269 <2107357099@qq.com>"]
+description = "LAMMPS language support for Zed."
+repository = "https://github.com/mozhemoqi269/lammps-zed"
+snippets = ["./snippets/lammps.json"]
+
+[grammars.lammps]
+repository = "https://github.com/mozhemoqi269/tree-sitter-lammps"
+commit = "24ef56dd0299d020a8afdac4ab67bbb1d614da55"

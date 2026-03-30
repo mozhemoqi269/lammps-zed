@@ -1,0 +1,79 @@
+{
+  "units metal": {
+    "prefix": "units-metal",
+    "body": [
+      "units ${1:metal}"
+    ],
+    "description": "Set a LAMMPS unit style"
+  },
+  "atom_style full": {
+    "prefix": "atom-style-full",
+    "body": [
+      "atom_style ${1:full}"
+    ],
+    "description": "Set atom style"
+  },
+  "read_data": {
+    "prefix": "read-data",
+    "body": [
+      "read_data ${1:data.system.lmp}"
+    ],
+    "description": "Read a LAMMPS data file"
+  },
+  "pair_style": {
+    "prefix": "pair-style",
+    "body": [
+      "pair_style ${1:lj/cut} ${2:10.0}"
+    ],
+    "description": "Declare pair style"
+  },
+  "pair_coeff": {
+    "prefix": "pair-coeff",
+    "body": [
+      "pair_coeff ${1:* *} ${2:1.0} ${3:1.0}"
+    ],
+    "description": "Declare pair coefficients"
+  },
+  "fix nvt": {
+    "prefix": "fix-nvt",
+    "body": [
+      "fix ${1:thermostat} ${2:all} nvt temp ${3:300.0} ${4:300.0} ${5:100.0}"
+    ],
+    "description": "Create a standard NVT fix"
+  },
+  "dump custom": {
+    "prefix": "dump-custom",
+    "body": [
+      "dump ${1:d1} ${2:all} custom ${3:1000} ${4:dump.lammpstrj} id type x y z"
+    ],
+    "description": "Create a custom atom dump"
+  },
+  "variable equal": {
+    "prefix": "var-equal",
+    "body": [
+      "variable ${1:name} equal ${2:expr}"
+    ],
+    "description": "Define an equal-style variable"
+  },
+  "thermo_style custom": {
+    "prefix": "thermo-style-custom",
+    "body": [
+      "thermo_style custom ${1:step temp pe ke etotal press}"
+    ],
+    "description": "Set custom thermo output"
+  },
+  "run": {
+    "prefix": "run",
+    "body": [
+      "run ${1:10000}"
+    ],
+    "description": "Run the simulation"
+  },
+  "minimize": {
+    "prefix": "minimize",
+    "body": [
+      "minimize ${1:1.0e-6} ${2:1.0e-8} ${3:1000} ${4:10000}"
+    ],
+    "description": "Run energy minimization"
+  }
+}
