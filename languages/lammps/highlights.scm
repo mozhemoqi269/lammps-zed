@@ -16,15 +16,19 @@
 
 (word) @text.literal
 
+; Common boolean and special constants
 ((word) @constant.builtin
   (#match? @constant.builtin "^(yes|no|on|off|true|false|NULL|EDGE|PI|INF)$"))
 
+; Variable references like v_name, f_name, c_name
 ((word) @variable.special
   (#match? @variable.special "^[vcf]_[A-Za-z0-9_]+(?:\[[^\]]+\])?$"))
 
+; General commands (keywords)
 ((generic_command_line
   (general_command) @keyword))
 
+; Style commands - keyword + style type
 ((pair_style_line "pair_style" @keyword)
  (pair_style_line style: (word) @type))
 
@@ -55,6 +59,7 @@
 ((units_line "units" @keyword)
  (units_line style: (word) @type.builtin))
 
+; Commands with IDs
 ((fix_line "fix" @keyword)
  (fix_line fix_id: (word) @label)
  (fix_line group: (word) @variable.parameter)
@@ -78,6 +83,7 @@
  (variable_line variable_name: (word) @label)
  (variable_line style: (word) @type.builtin))
 
+; Punctuation
 [
   "("
   ")"

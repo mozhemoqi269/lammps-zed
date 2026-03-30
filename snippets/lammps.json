@@ -75,5 +75,124 @@
       "minimize ${1:1.0e-6} ${2:1.0e-8} ${3:1000} ${4:10000}"
     ],
     "description": "Run energy minimization"
+  },
+  "bond_style": {
+    "prefix": "bond-style",
+    "body": [
+      "bond_style ${1:harmonic}"
+    ],
+    "description": "Declare bond style"
+  },
+  "bond_coeff": {
+    "prefix": "bond-coeff",
+    "body": [
+      "bond_coeff ${1:1} ${2:100.0} ${3:1.5}"
+    ],
+    "description": "Declare bond coefficients"
+  },
+  "angle_style": {
+    "prefix": "angle-style",
+    "body": [
+      "angle_style ${1:harmonic}"
+    ],
+    "description": "Declare angle style"
+  },
+  "angle_coeff": {
+    "prefix": "angle-coeff",
+    "body": [
+      "angle_coeff ${1:1} ${2:75.0} ${3:109.5}"
+    ],
+    "description": "Declare angle coefficients"
+  },
+  "dihedral_style": {
+    "prefix": "dihedral-style",
+    "body": [
+      "dihedral_style ${1:opls}"
+    ],
+    "description": "Declare dihedral style"
+  },
+  "improper_style": {
+    "prefix": "improper-style",
+    "body": [
+      "improper_style ${1:harmonic}"
+    ],
+    "description": "Declare improper style"
+  },
+  "kspace_style": {
+    "prefix": "kspace-style",
+    "body": [
+      "kspace_style ${1:pppm} ${2:1.0e-4}"
+    ],
+    "description": "Declare kspace style for long-range electrostatics"
+  },
+  "neighbor": {
+    "prefix": "neighbor",
+    "body": [
+      "neighbor ${1:2.0} ${2:bin}"
+    ],
+    "description": "Set neighbor list parameters"
+  },
+  "timestep": {
+    "prefix": "timestep",
+    "body": [
+      "timestep ${1:1.0}"
+    ],
+    "description": "Set simulation timestep"
+  },
+  "thermo": {
+    "prefix": "thermo",
+    "body": [
+      "thermo ${1:100}"
+    ],
+    "description": "Set thermo output frequency"
+  },
+  "restart": {
+    "prefix": "restart",
+    "body": [
+      "restart ${1:10000} ${2:restart.*.lmp}"
+    ],
+    "description": "Write restart files"
+  },
+  "velocity": {
+    "prefix": "velocity",
+    "body": [
+      "velocity ${1:all} ${2:create} ${3:300.0} ${4:12345}"
+    ],
+    "description": "Set initial velocities"
+  },
+  "group": {
+    "prefix": "group",
+    "body": [
+      "group ${1:id} ${2:type} ${3:1}"
+    ],
+    "description": "Define a group of atoms"
+  },
+  "region": {
+    "prefix": "region",
+    "body": [
+      "region ${1:box} ${2:block} ${3:0} ${4:10} ${5:0} ${6:10} ${7:0} ${8:10}"
+    ],
+    "description": "Define a geometric region"
+  },
+  "fix npt": {
+    "prefix": "fix-npt",
+    "body": [
+      "fix ${1:barostat} ${2:all} npt temp ${3:300.0} ${4:300.0} ${5:100.0} iso ${6:1.0} ${7:1.0} ${8:1000.0}"
+    ],
+    "description": "Create a standard NPT fix"
+  },
+  "fix nve": {
+    "prefix": "fix-nve",
+    "body": [
+      "fix ${1:integrator} ${2:all} nve"
+    ],
+    "description": "Create an NVE integrator fix"
+  },
+  "compute": {
+    "prefix": "compute",
+    "body": [
+      "compute ${1:myTemp} ${2:all} temp"
+    ],
+    "description": "Define a compute"
   }
 }

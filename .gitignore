@@ -2,3 +2,4 @@ vendor/tree-sitter-lammps/
 vendor/tree-sitter-lammps/node_modules/
 vendor/tree-sitter-lammps/.cache/
 vendor/tree-sitter-lammps/*.wasm
+grammars/
